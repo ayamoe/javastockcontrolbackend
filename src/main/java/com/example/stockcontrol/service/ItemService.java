@@ -12,6 +12,7 @@ public class ItemService {
      this.itemRepository = itemRepository;
   } 
   public void addItem(){
-    Item item = new Item( "Dell Laptop", "DL001", 5 ); itemRepository.save(item);
+    Item item = new Item( "Dell Laptop", "DL001", 5 ); 
+    itemRepository.save(item);
   }
 }
