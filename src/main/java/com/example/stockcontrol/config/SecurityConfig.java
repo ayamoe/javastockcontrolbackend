@@ -20,6 +20,7 @@ public class SecurityConfig {
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter){
            this.jwtAuthenticationFilter=jwtAuthenticationFilter;
     }
+    @Bean 
     public  SecurityFilterChain SecurityFilterChain(HttpSecurity http){
         http.csrf(csrf->csrf.disable()).sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(auth->auth.requestMatchers("/api/login/**").permitAll().requestMatchers("/api/products/**").authenticated() .anyRequest().authenticated()).addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class);

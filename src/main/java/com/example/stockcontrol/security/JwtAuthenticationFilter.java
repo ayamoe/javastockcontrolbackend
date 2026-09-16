@@ -22,8 +22,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
     @Override 
     public void doFilterInternal(HttpServletRequest request,HttpServletResponse response,FilterChain filterChain) throws ServletException,java.io.IOException{
-        String authHeader=request.getHeader("Authentication");
-        if(authHeader== null || authHeader.startsWith("Bearer ")){
+        String authHeader=request.getHeader("Authorization");
+        if(authHeader== null || !authHeader.startsWith("Bearer ")){
             filterChain.doFilter(request, response);
             return ;
         }
