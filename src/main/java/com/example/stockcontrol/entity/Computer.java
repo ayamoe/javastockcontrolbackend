@@ -26,7 +26,6 @@ public class Computer {
 
     public Computer() {
     }
-
     public Computer(int ram, String cpu, String ssd,
                     int graphic, String type, Item item) {
         this.ram = ram;
@@ -35,5 +34,6 @@ public class Computer {
         this.graphic = graphic;
         this.type = type;
         this.item = item;
+        
     }
 }

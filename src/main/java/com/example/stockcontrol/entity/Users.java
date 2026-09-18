@@ -9,7 +9,7 @@ import jakarta.persistence.Id;
 public class Users {
    @Id 
    @GeneratedValue (strategy=GenerationType.IDENTITY)
-   private Long id;
+   private int id;
    private String name;
    private String role;
    private String username;

@@ -18,7 +18,7 @@ import com.example.stockcontrol.service.AuthService;
 public class AuthController {
      private final JwtService jwtService;
      private final AuthenticationManager authenticationManager;
-     private final AuthService authService;
+     private final AuthService authService; //User Add Service
 
      public AuthController(AuthenticationManager authenticationManager,JwtService jwtService,AuthService authService){
         this.jwtService=jwtService;
