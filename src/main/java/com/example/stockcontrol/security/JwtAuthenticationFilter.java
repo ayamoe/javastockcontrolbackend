@@ -29,7 +29,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         String jwt=authHeader.substring(7);
         String username=jwtService.extractUsername(jwt);
-        UserDetails userDetails= userDetailsService.loadUserByUsername(username);
+        UserDetails userDetails=     userDetailsService.loadUserByUsername(username);
         if(SecurityContextHolder.getContext().getAuthentication()==null){
             UsernamePasswordAuthenticationToken authentication=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
             SecurityContextHolder.getContext().setAuthentication(authentication);

@@ -11,15 +11,15 @@ public class Item {
    private long id;
    private String name;
    private String sn;
-   private int quanity;
+   private int quantity;
 
     public Item(){
       
     };
 
-    public Item(String name, String sn, int quanity) {
+    public Item(String name, String sn, int quantity) {
         this.name = name;
         this.sn = sn;
-        this.quanity = quanity;
+        this.quantity = quantity;
     }
 }

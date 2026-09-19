@@ -6,19 +6,23 @@ import com.example.stockcontrol.entity.Computer;
 import  com.example.stockcontrol.entity.Item;
 import com.example.stockcontrol.repository.ComputerRepository;
 import com.example.stockcontrol.repository.ItemRepository;
+
+import jakarta.transaction.Transactional;
 @Service 
 public class ComputerService {
     private ItemRepository itemRepository;
     private ComputerRepository computerRepository;
+    private ItemService itemService;
 
-    public ComputerService(ComputerRepository computerRepository,ItemRepository itemRepository){
+    public ComputerService(ComputerRepository computerRepository,ItemRepository itemRepository,ItemService itemService){
            this.computerRepository=computerRepository;
            this.itemRepository=itemRepository;
+           this.itemService=itemService;
     }
+    @Transactional 
     public void addComputer(RequestComputer requestComputer){
-      Item item = new Item("Dell Laptop", "DL001", 5 );
-      itemRepository.save(item);
-      Computer computer=new Computer(4,"i5","256GB",4 ,"Laptop",item);
+      Item item = itemService.addItem(requestComputer.item());
+      Computer computer=new Computer(requestComputer.ram(),requestComputer.cpu(),requestComputer.ssd(),requestComputer.graphic(),requestComputer.type(),item);
       computerRepository.save(computer);
     }
 }

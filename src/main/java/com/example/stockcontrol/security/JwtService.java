@@ -13,9 +13,10 @@ import io.jsonwebtoken.security.Keys;
 public class JwtService {
     private final SecretKey secretKey=Keys.hmacShaKeyFor("my-super-secret-key-for-stock-control-2026".getBytes());
     public String generateToken(UserDetails userDetails){
-        return Jwts.builder().subject(userDetails.getUsername()).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+1000*60*60)).signWith(secretKey).compact();
+        return Jwts.builder().subject(userDetails.getUsername()).issuedAt(new Date())
+        .expiration(new Date(System.currentTimeMillis()+1000*60*60)).signWith(secretKey).compact();
     }
     public String extractUsername(String token){
         return Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token).getPayload().getSubject();
-    }
+    }   
 }

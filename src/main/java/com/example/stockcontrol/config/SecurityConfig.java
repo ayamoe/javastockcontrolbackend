@@ -23,11 +23,14 @@ public class SecurityConfig {
     @Bean 
     public  SecurityFilterChain SecurityFilterChain(HttpSecurity http){
         http.csrf(csrf->csrf.disable()).sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(auth->auth.requestMatchers("/api/login/**").permitAll().requestMatchers("/api/products/**").authenticated() .anyRequest().authenticated()).addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class);
-
+        .authorizeHttpRequests(auth->auth.requestMatchers(
+        "/swagger-ui/**",
+        "/swagger-ui.html",
+        "/v3/api-docs/**","/api/login/**"
+    ).permitAll().requestMatchers("/api/products/**").authenticated() .anyRequest().authenticated()).addFilterBefore(jwtAuthenticationFilter,UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
-
+ 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

@@ -20,7 +20,7 @@ public class ComputerController{
     
     }
 
-    @PostMapping("/computer")
+    @PostMapping("/api/products/computer")
     public void addItem(@RequestBody RequestComputer requestComputer) {       
         computerService.addComputer(requestComputer);
     }

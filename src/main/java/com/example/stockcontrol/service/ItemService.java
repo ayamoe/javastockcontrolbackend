@@ -1,6 +1,7 @@
 package com.example.stockcontrol.service;
 import org.springframework.stereotype.Service;
 
+import com.example.stockcontrol.dto.RequestItem;
 import com.example.stockcontrol.entity.Item;
 import com.example.stockcontrol.repository.ItemRepository;
 
@@ -11,8 +12,9 @@ public class ItemService {
   public ItemService(ItemRepository itemRepository){
      this.itemRepository = itemRepository;
   } 
-  public void addItem(){
-    Item item = new Item( "Dell Laptop", "DL001", 5 ); 
+  public Item addItem(RequestItem requestItem){
+    Item item = new Item(requestItem.name(),requestItem.sn(),requestItem.quanity());
     itemRepository.save(item);
+    return item;
   }
 }
