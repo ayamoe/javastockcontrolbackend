@@ -1,8 +1,10 @@
 package com.example.stockcontrol.dto;
 
 public record  RequestItem(
+    String itemId,
     String name,
     String sn,
-    int quanity ) {
+    int quanity,
+    String status ) {
     
 }

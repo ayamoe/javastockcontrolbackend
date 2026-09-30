@@ -4,20 +4,28 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter 
+@Setter 
 @Entity 
 public class Users {
    @Id 
    @GeneratedValue (strategy=GenerationType.IDENTITY)
    private int id;
    private String name;
-   private String role;
    private String username;
    private String password;
+   @ManyToOne 
+   @JoinColumn (name ="role_id")
+   private Role role;
    public Users(){
 
    };
-   public Users(String name,String role,String username,String password){
+   public Users(String name,String username,String password,Role role){
      this.name=name;
      this.role=role;
      this.username=username;
@@ -29,7 +37,7 @@ public class Users {
  public String getPassword(){
   return password;
  }
- public String getRole(){
+ public Role getRole(){
   return role;
  }
  public void setName(String name){
@@ -41,7 +49,7 @@ public class Users {
  public void setPassword(String password){
   this.password=password;
  }
- public void setRole(String role){
+ public void setRole(Role role){
    this.role=role;
  }
 }
