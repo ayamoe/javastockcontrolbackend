@@ -33,7 +33,7 @@ public class SecurityConfig {
     .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/api/login/**")
         .permitAll()
 
-    .requestMatchers(HttpMethod.GET, "/api/products/**")
+    .requestMatchers(HttpMethod.GET, "/api/products/**","/api/auth/users/**")
         .hasAuthority("PRODUCT_VIEW")
 
     .requestMatchers(HttpMethod.POST, "/api/products/**")

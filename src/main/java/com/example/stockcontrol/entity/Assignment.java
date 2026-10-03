@@ -1,6 +1,6 @@
 package com.example.stockcontrol.entity;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,8 +18,12 @@ public class Assignment {
    @Id 
    @GeneratedValue (strategy=GenerationType.IDENTITY)
    private int id;
-   private int quanity;
-   private LocalDateTime dateTime;
+   private int assignId;
+   private int quantity;
+   private LocalDate date;
+   private String transferUser;
+   private String receiveUser;
+   private String type;
    private String remarks;
    @ManyToOne 
    @JoinColumn (name="User_Id")
@@ -40,9 +44,25 @@ public class Assignment {
    public Assignment(){
 
    }
-   public Assignment(int quanity,LocalDateTime dateTime,String remarks){
-    this.quanity=quanity;
-    this.dateTime=dateTime;
+   public Assignment(
+      int quantity,
+      int assignId,
+      LocalDate date,
+      String transferUser,
+      String receiveUser,
+      String type,
+      String remarks,
+      Department dept,
+      Item item){
+    this.quantity=quantity;
+    this.assignId=assignId;
+    this.date=date;
+    this.transferUser=transferUser;
+    this.receiveUser=receiveUser;
+    this.type=type;
     this.remarks=remarks;
+    this.toDepartment=dept;
+    this.item=item;
+    
    }
 }

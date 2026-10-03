@@ -4,7 +4,7 @@ public record  RequestItem(
     String itemId,
     String name,
     String sn,
-    int quanity,
+    int quantity,
     String status ) {
     
 }

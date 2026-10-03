@@ -51,7 +51,7 @@ public class Item {
     public void setQuantity(int quantity){
         this.quantity=quantity;
     }
-    public String getSN(){
+    public String getSn(){
         return sn;
     }
     public Integer getQuantity(){

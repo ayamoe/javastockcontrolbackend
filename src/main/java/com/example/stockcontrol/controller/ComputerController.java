@@ -34,11 +34,11 @@ public class ComputerController{
         Pageable pageable= PageRequest.of(page, size);
         return computerService.getComputer(pageable);
     }
-    @PutMapping ("api/product/computer/{id}")
+    @PutMapping ("api/products/computer/{id}")
     public Computer updateComputer(@RequestBody RequestComputer requestComputer,@PathVariable int id){
        return computerService.updateComputer(requestComputer, id);
      }
-    @PostMapping("/api/product/computer")
+    @PostMapping("/api/products/computer")
     public List<Computer> addItem(@RequestBody List<RequestComputer> requestComputer) {       
        return computerService.addComputer(requestComputer);
     }

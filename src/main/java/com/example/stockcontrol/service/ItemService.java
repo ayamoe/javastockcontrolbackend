@@ -26,7 +26,7 @@ public class ItemService {
           return itemRepository.findAll(pageable);
       } 
       public Item addItem(RequestItem requestItem){
-        Item item = new Item(requestItem.itemId(),requestItem.name(),requestItem.sn(),requestItem.quanity(),requestItem.status());
+        Item item = new Item(requestItem.itemId(),requestItem.name(),requestItem.sn(),requestItem.quantity(),requestItem.status());
         itemRepository.save(item);
         activitylogService.addActivity(item.getId(), "", "");
         return item;
@@ -34,7 +34,7 @@ public class ItemService {
       public List<Item> addItems(List<RequestItem> requestItem){
         List<Item> listItem=new ArrayList<>();
         for(RequestItem item : requestItem){
-            Item i=new Item(item.itemId(),item.name(),item.sn(),item.quanity(),item.status());
+            Item i=new Item(item.itemId(),item.name(),item.sn(),item.quantity(),item.status());
             listItem.add(i);
            
         }
@@ -51,7 +51,7 @@ public class ItemService {
           
         item.setName(requestItem.name());
         item.setSN(requestItem.sn());
-        item.setQuantity(requestItem.quanity());
+        item.setQuantity(requestItem.quantity());
         item.setStatus(requestItem.status());
         item.setItemId(requestItem.itemId());
 
