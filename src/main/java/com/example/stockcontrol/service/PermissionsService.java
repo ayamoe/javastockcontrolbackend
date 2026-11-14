@@ -1,8 +1,8 @@
 package com.example.stockcontrol.service;
 import org.springframework.stereotype.Service;
 
-import com.example.stockcontrol.dto.RequestPermissions;
 import com.example.stockcontrol.entity.Permission;
+import com.example.stockcontrol.dto.resquestdto.RequestPermissions;
 import com.example.stockcontrol.repository.PermissionsRepository;
 @Service 
 public class PermissionsService {

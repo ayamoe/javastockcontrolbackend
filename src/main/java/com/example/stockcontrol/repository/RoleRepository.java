@@ -8,5 +8,8 @@ import com.example.stockcontrol.entity.Role;
 
 
 public interface RoleRepository extends  JpaRepository<Role, Integer>{
-    Optional<Role> findByName(String username);
+    
+    Optional<Role> findByName(String name);
+
+    boolean existsByName(String name);
 }

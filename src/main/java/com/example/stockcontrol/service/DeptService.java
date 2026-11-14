@@ -7,8 +7,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
-import com.example.stockcontrol.dto.RequestDept;
 import com.example.stockcontrol.entity.Department;
+import com.example.stockcontrol.dto.resquestdto.products.RequestDept;
 import com.example.stockcontrol.repository.DeptRepository;
 @Service 
 public class DeptService extends  BaseService<Department, Integer> {

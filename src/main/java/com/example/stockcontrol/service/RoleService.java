@@ -2,10 +2,10 @@ package com.example.stockcontrol.service;
 
 import org.springframework.stereotype.Service;
 
-import com.example.stockcontrol.dto.AssignRolePermission;
-import com.example.stockcontrol.dto.RequestRole;
 import com.example.stockcontrol.entity.Permission;
 import com.example.stockcontrol.entity.Role;
+import com.example.stockcontrol.dto.resquestdto.AssignRolePermission;
+import com.example.stockcontrol.dto.resquestdto.RequestRole;
 import com.example.stockcontrol.repository.PermissionsRepository;
 import com.example.stockcontrol.repository.RoleRepository;
 
@@ -19,8 +19,12 @@ public class RoleService {
         this.permissionsRepository=permissionsRepository;
      }
      
-     public Role addRole(RequestRole RequestRole){
-        Role role=new Role(RequestRole.name());
+     public Role addRole(RequestRole requestRole){
+          if (roleRepository.existsByName(requestRole.name())) {
+        return roleRepository.findByName(requestRole.name()).orElseThrow();
+            }
+
+        Role role=new Role(requestRole.name());
         roleRepository.save(role);
         return role;
      }

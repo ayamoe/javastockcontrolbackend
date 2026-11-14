@@ -2,6 +2,8 @@ package com.example.stockcontrol.entity;
 
 import java.time.LocalDateTime;
 
+import com.example.stockcontrol.entity.product.Item;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

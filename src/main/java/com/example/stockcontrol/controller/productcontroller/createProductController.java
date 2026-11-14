@@ -1,0 +1,63 @@
+    package com.example.stockcontrol.controller.productcontroller;
+    import org.springframework.web.bind.annotation.PostMapping;
+    import org.springframework.web.bind.annotation.RequestBody;
+
+    import org.springframework.web.bind.annotation.RestController;
+
+    import com.example.stockcontrol.dto.resquestdto.products.RequestAccessories;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestCCTV;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestPrinter;
+
+    import com.example.stockcontrol.dto.resquestdto.products.RequestComputer;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestMobileDevice;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestMonitor;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestNetworkDevice;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestServer;
+    import com.example.stockcontrol.dto.resquestdto.products.RequestUps;
+    import com.example.stockcontrol.service.products.ProductCreateService;
+    @RestController 
+    public class createProductController  {
+        private final ProductCreateService productCreateService;
+        public createProductController(ProductCreateService productCreateService){
+            this.productCreateService=productCreateService;
+        }
+        @PostMapping ("/api/products/server")
+        public Object createServerController(@RequestBody RequestServer server){
+            return productCreateService.saveProduct(server,"SERVER");
+        }
+        @PostMapping ("/api/products/computer")
+        public Object createComputerController(@RequestBody RequestComputer computer){
+            return productCreateService.saveProduct(computer,"COMPUTER");
+        }
+        @PostMapping ("/api/products/monitor")
+        public Object createMonitorController(@RequestBody RequestMonitor monitor){
+            return productCreateService.saveProduct(monitor,"MONITOR");
+        }
+        @PostMapping ("/api/products/ups")
+        public Object createUpsController(@RequestBody RequestUps ups){
+            return productCreateService.saveProduct(ups,"UPS");
+        }
+        
+        @PostMapping ("/api/products/printer")
+        public Object createPrinterController(@RequestBody RequestPrinter printer){ 
+            return productCreateService.saveProduct(printer,"PRINTER");
+        }
+        @PostMapping ("/api/products/accessory")
+        public Object createAccessoryController(@RequestBody RequestAccessories accessory){
+            return productCreateService.saveProduct(accessory,"ACCESSORY");
+        }  
+        @PostMapping ("/api/products/cctv")
+        public Object createCctvController(@RequestBody RequestCCTV cctv){
+            return productCreateService.saveProduct(cctv,"CCTV");
+        }
+        @PostMapping ("/api/products/mobiledevice")
+        public Object createMobileDeviceController(@RequestBody RequestMobileDevice mobileDevice){
+            return productCreateService.saveProduct(mobileDevice,"MOBILEDEVICE");
+        }
+        @PostMapping ("/api/products/networkdevice")
+        public Object createNetworkDeviceController(@RequestBody RequestNetworkDevice networkDevice){
+            return productCreateService.saveProduct(networkDevice,"NETWORKDEVICE");
+        }
+        
+    
+    }

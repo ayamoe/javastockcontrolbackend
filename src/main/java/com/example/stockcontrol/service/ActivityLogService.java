@@ -8,11 +8,11 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.example.stockcontrol.entity.ActivityLog;
-import com.example.stockcontrol.entity.Item;
 import com.example.stockcontrol.entity.Users;
+import com.example.stockcontrol.entity.product.Item;
 import com.example.stockcontrol.repository.ActivityLogRepository;
-import com.example.stockcontrol.repository.ItemRepository;
 import com.example.stockcontrol.repository.UsersRepository;
+import com.example.stockcontrol.repository.products.ItemRepository;
 @Service
 public class ActivityLogService extends BaseService<ActivityLog, Integer>  {
        private final ItemRepository itemRepository;
@@ -25,7 +25,7 @@ public class ActivityLogService extends BaseService<ActivityLog, Integer>  {
               this.activityLogRepository=activityLogRepository;
        }
        @Override
-       protected JpaRepository<ActivityLog,Integer> repository(){
+       public JpaRepository<ActivityLog,Integer> repository(){
               return activityLogRepository;
        }
        public  void addActivity(Long ItemID,String Action,String  Remarks){

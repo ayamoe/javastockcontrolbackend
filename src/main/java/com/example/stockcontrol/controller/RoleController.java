@@ -3,7 +3,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.stockcontrol.dto.RequestRole;
+import com.example.stockcontrol.dto.resquestdto.RequestRole;
 import com.example.stockcontrol.service.RoleService;
 
 
