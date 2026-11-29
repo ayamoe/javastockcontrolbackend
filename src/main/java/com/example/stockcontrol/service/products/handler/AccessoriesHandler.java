@@ -63,6 +63,8 @@ public class AccessoriesHandler implements  ProductHandler<RequestAccessories, A
     public ResponseAccessories updateProduct(Item item, ProductRequest productRequest,ProductEntity entity) {
         RequestAccessories request= (RequestAccessories) productRequest;
         AccessoriesField accessories=(AccessoriesField) entity;
+        accessories.setAccessoryType(request.accessoryType());
+        accessories.setCompatibleDevice(request.compatibaleDevice());
     
     
 

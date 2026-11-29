@@ -16,8 +16,7 @@ public class ProductReadService extends ProductBaseService {
     
     public Page<Object> readProduct(Pageable pageable,String type){
         ProductHandler<?,?,?> handler=productHandlerRegistry.getHandler(type);       
-        return handler.readProduct(pageable);
-     
+        return handler.readProduct(pageable);     
     }
     
 }

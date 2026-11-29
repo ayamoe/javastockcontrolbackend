@@ -6,10 +6,12 @@
 
     import com.example.stockcontrol.dto.resquestdto.products.RequestAccessories;
     import com.example.stockcontrol.dto.resquestdto.products.RequestCCTV;
-    import com.example.stockcontrol.dto.resquestdto.products.RequestPrinter;
+import com.example.stockcontrol.dto.resquestdto.products.RequestCable;
+import com.example.stockcontrol.dto.resquestdto.products.RequestPrinter;
 
     import com.example.stockcontrol.dto.resquestdto.products.RequestComputer;
 import com.example.stockcontrol.dto.resquestdto.products.RequestComputerParts;
+import com.example.stockcontrol.dto.resquestdto.products.RequestITTOOLS;
 import com.example.stockcontrol.dto.resquestdto.products.RequestMobileDevice;
     import com.example.stockcontrol.dto.resquestdto.products.RequestMonitor;
 import com.example.stockcontrol.dto.resquestdto.products.RequestNVRDVR;
@@ -82,6 +84,14 @@ import com.example.stockcontrol.dto.resquestdto.products.RequestUps;
           @PostMapping ("/api/products/pabx")
         public Object createPABXController(@RequestBody RequestPABX pabx){
             return productCreateService.saveProduct(pabx,"PABX");
+        }
+        @PostMapping ("/api/products/ittools")
+        public Object createITTOOLSController(@RequestBody RequestITTOOLS tools){
+            return productCreateService.saveITTOOLS(tools);
+        }
+        @PostMapping ("/api/products/cable")
+        public Object createCableController(@RequestBody RequestCable cable){
+            return productCreateService.saveCable(cable);
         }
         
     

@@ -27,9 +27,10 @@ public class PABX extends ProductEntity {
     public PABX() {
     }
 
-    public PABX(String assetId, String extNumber) {
+    public PABX(String assetId, String extNumber,Item item) {
         this.assetId = assetId;
         this.extNumber = extNumber;
+        this.item=item;
     }
 
     // Getter Methods

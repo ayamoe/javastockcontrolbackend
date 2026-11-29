@@ -39,7 +39,7 @@ public class PABXHandler implements ProductHandler<RequestPABX,PABX,ResponsePABX
     @Override 
     public ResponsePABX saveProduct (Item item,ProductRequest productRequest){
         RequestPABX request=(RequestPABX) productRequest;
-        PABX pabx=new PABX(request.assetId(),request.extNumber());
+        PABX pabx=new PABX(request.assetId(),request.extNumber(),item);
         return toResponse(pabxRepository.save(pabx));
     }
      @Override

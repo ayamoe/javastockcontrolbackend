@@ -49,23 +49,12 @@ public class ComputerHandler implements ProductHandler<RequestComputer,Computer,
     @Override
     public ResponseComputer saveProduct(Item item,ProductRequest productRequest) {
        RequestComputer request = (RequestComputer) productRequest;
-       Computer com=new Computer();
-       com.setAssetId(request.assetId());
-       com.setHostName(request.hostName());
-       com.setRam(request.ram());
-       com.setSsd(request.ssd());
-       com.setCpu(request.cpu());
-       com.setGraphic(request.graphic());
-       com.setType(request.type());
-       com.setMacAddress(request.macAddress());
-       com.setScreenSize(request.screenSize());
-       com.setItem(item);
+       Computer com=new Computer(request.assetId(),request.hostName(),request.ram(),request.cpu(),request.ssd(),request.graphic(),request.type(),request.macAddress(),request.screenSize(),item);
     
       return  toResponse(computerRepository.save(com));
        
     }
 
-   
     @Override
     public Page<Object> readProduct(Pageable pageable) {
      return  computerRepository.findAll(pageable).map(computer -> toResponse(computer));
