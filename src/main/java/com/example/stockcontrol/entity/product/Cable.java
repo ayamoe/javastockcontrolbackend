@@ -15,13 +15,16 @@ public class Cable {
 
     private String cableType;
 
+    private String cableCategory;
+
+    private String length;
+
+    private String lengthUnit;
+
     private String connectorType;
-
-    private String cableLength;
-
-    private String cableVersion;
-
-    private String compatibleDevice;
+    private Boolean shielded;
+    private String color;
+    private int quantity;
 
 
     public Cable() {
@@ -29,16 +32,21 @@ public class Cable {
 
     public Cable(
         String cableType,
+        String cableCategory,
+        String length,
+        String  lengthUnit,
         String connectorType,
-        String cableLength,
-        String cableVersion,
-        String compatibleDevice,
-        Item item
+        Boolean shielded,
+        String color,
+        int quantity
     ) {
         this.cableType = cableType;
         this.connectorType = connectorType;
-        this.cableLength = cableLength;
-        this.cableVersion = cableVersion;
-        this.compatibleDevice = compatibleDevice;
+        this.length = length;
+        this.cableCategory=cableCategory;
+        this.lengthUnit=lengthUnit;
+        this.shielded=shielded;
+        this.color=color;
+        this.quantity=quantity;
     }
 }

@@ -1,4 +1,6 @@
-package com.example.stockcontrol.entity.product;
+package com.example.stockcontrol.entity.product.assetitem;
+
+import com.example.stockcontrol.entity.product.Item;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -7,12 +9,12 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-public class TV {
+public class TV extends ProductEntity{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
+    private String assetId;
     private Double screenSize;
 
     private String resolution;

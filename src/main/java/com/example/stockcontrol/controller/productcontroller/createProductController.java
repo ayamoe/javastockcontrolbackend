@@ -9,11 +9,13 @@
     import com.example.stockcontrol.dto.resquestdto.products.RequestPrinter;
 
     import com.example.stockcontrol.dto.resquestdto.products.RequestComputer;
-    import com.example.stockcontrol.dto.resquestdto.products.RequestMobileDevice;
+import com.example.stockcontrol.dto.resquestdto.products.RequestComputerParts;
+import com.example.stockcontrol.dto.resquestdto.products.RequestMobileDevice;
     import com.example.stockcontrol.dto.resquestdto.products.RequestMonitor;
     import com.example.stockcontrol.dto.resquestdto.products.RequestNetworkDevice;
     import com.example.stockcontrol.dto.resquestdto.products.RequestServer;
-    import com.example.stockcontrol.dto.resquestdto.products.RequestUps;
+import com.example.stockcontrol.dto.resquestdto.products.RequestTV;
+import com.example.stockcontrol.dto.resquestdto.products.RequestUps;
     import com.example.stockcontrol.service.products.ProductCreateService;
     @RestController 
     public class createProductController  {
@@ -28,6 +30,10 @@
         @PostMapping ("/api/products/computer")
         public Object createComputerController(@RequestBody RequestComputer computer){
             return productCreateService.saveProduct(computer,"COMPUTER");
+        }
+        @PostMapping ("/api/products/computerparts")
+        public Object createComputerPartController(@RequestBody RequestComputerParts computerParts){
+            return productCreateService.saveProduct(computerParts, "COMPUTERPARTS");
         }
         @PostMapping ("/api/products/monitor")
         public Object createMonitorController(@RequestBody RequestMonitor monitor){
@@ -57,6 +63,10 @@
         @PostMapping ("/api/products/networkdevice")
         public Object createNetworkDeviceController(@RequestBody RequestNetworkDevice networkDevice){
             return productCreateService.saveProduct(networkDevice,"NETWORKDEVICE");
+        }
+        @PostMapping ("/api/products/tv")
+        public Object createTVController(@RequestBody RequestTV tv){
+            return productCreateService.saveProduct(tv,"TV");
         }
         
     

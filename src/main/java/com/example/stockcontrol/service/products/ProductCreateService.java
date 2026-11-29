@@ -16,9 +16,10 @@ public class ProductCreateService extends ProductBaseService {
    @Transactional 
     public Object saveProduct(ProductRequest request,String type){
        Item i= createItemObject(request.item()); 
-       Item item=save(i); 
-       ProductHandler<?,?,?> handler =productHandlerRegistry.getHandler(type);
-       return handler.saveProduct(item,request);
+       Item item = save(i); // Save Item In Database 
+       System.out.println("Type"+type);
+       ProductHandler<?,?,?> handler = productHandlerRegistry.getHandler(type); // Get Handler Type OF Controller
+       return handler.saveProduct(item,request); // Save Product IN Relatated Handler
 
     }
   

@@ -9,6 +9,7 @@
 
   import com.example.stockcontrol.service.products.handler.ProductHandler;
   @Component 
+  // To Get Handler Child of ProductHandler
   public class ProductHandlerRegistry {
     private final Map<String,ProductHandler<?,?,?>> handlers;
     public ProductHandlerRegistry(List<ProductHandler<?,?,?>> listhandler){
@@ -16,7 +17,7 @@
     }
     public ProductHandler<?,?,?> getHandler(String type){
       ProductHandler<?,?,?> handler= handlers.get(type);
-      if(handler== null){
+      if(handler == null){
         throw new RuntimeException("Invalid Product Type");
       }
       return handler;

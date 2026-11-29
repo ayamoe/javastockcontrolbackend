@@ -20,14 +20,17 @@ import lombok.Setter;
 @NoArgsConstructor 
 @Entity 
 @Table(name = "activitylog")
+
 public class ActivityLog {
   @Id 
   @GeneratedValue  (strategy=GenerationType.IDENTITY)
   private int id;
   private String action;
   private String remarks;
+  
   @Column(name = "actiondate")
   private LocalDateTime dateTime;
+
   @ManyToOne 
   @JoinColumn (name ="User_Id")
   private Users user;

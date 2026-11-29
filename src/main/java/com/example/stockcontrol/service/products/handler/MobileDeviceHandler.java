@@ -33,7 +33,7 @@ public class MobileDeviceHandler implements ProductHandler<RequestMobileDevice, 
 
     @Override
     public String getType() {
-        // TODO
+        
         return "MOBILEDEVICE";
     }
 
@@ -69,7 +69,7 @@ public class MobileDeviceHandler implements ProductHandler<RequestMobileDevice, 
 
     @Override
     public Page<Object> readProduct(Pageable pageable) {
-        // TODO
+
         return mobileDeviceRepository.findAll(pageable).map(mobileDevice -> toResponse(mobileDevice));
     }
 
@@ -78,13 +78,12 @@ public class MobileDeviceHandler implements ProductHandler<RequestMobileDevice, 
             Item item,
             ProductRequest productRequest,
             ProductEntity entity) {
-        // TODO
         return null;
     }
 
     @Override
     public Object findById(Integer id) {
-        // TODO
+
         return null;
     }
 

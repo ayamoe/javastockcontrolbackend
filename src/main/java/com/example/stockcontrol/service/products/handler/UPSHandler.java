@@ -31,7 +31,6 @@ public class UPSHandler implements ProductHandler<RequestUps, Ups, ResponseUps> 
 
     @Override
     public String getType() {
-        // TODO
         return "UPS";
     }
 
@@ -70,7 +69,7 @@ public class UPSHandler implements ProductHandler<RequestUps, Ups, ResponseUps> 
 
     @Override
     public Page<Object> readProduct(Pageable pageable) {
-        // TODO
+        
         return upsRepository.findAll(pageable).map(ups-> toResponse(ups));
     }
 
@@ -79,13 +78,13 @@ public class UPSHandler implements ProductHandler<RequestUps, Ups, ResponseUps> 
             Item item,
             ProductRequest productRequest,
             ProductEntity entity) {
-        // TODO
+        
         return null;
     }
 
     @Override
     public Object findById(Integer id) {
-        // TODO
+      
         return null;
     }
 

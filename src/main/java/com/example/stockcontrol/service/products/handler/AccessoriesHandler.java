@@ -21,11 +21,11 @@ public class AccessoriesHandler implements  ProductHandler<RequestAccessories, A
         this.accessoriesRepository=accessoriesRepository;
         this.itemResponseMapper=itemResponseMapper;
     }
-     @Override 
+    @Override 
     public String getType(){
         return "ACCESSORY";
     }
-     @Override
+    @Override
     public ResponseAccessories toResponse(AccessoriesField accessories) {
 
         Item item=accessories.getItem();

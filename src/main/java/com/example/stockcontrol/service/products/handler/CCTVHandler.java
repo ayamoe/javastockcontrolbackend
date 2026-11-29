@@ -3,13 +3,12 @@ package com.example.stockcontrol.service.products.handler;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
 import com.example.stockcontrol.dto.responsedto.products.ResponseCCTV;
 import com.example.stockcontrol.entity.product.Item;
-import com.example.stockcontrol.entity.product.assetitem.Computer;
+
 import com.example.stockcontrol.entity.product.assetitem.ProductEntity;
-import com.example.stockcontrol.dto.responsedto.products.ResponseComputer;
+
 import com.example.stockcontrol.dto.responsedto.products.ResponseItem;
 import com.example.stockcontrol.dto.resquestdto.products.ProductRequest;
 import com.example.stockcontrol.dto.resquestdto.products.RequestCCTV;

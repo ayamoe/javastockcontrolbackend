@@ -23,6 +23,11 @@ public class getProductController {
           Pageable pageable = PageRequest.of(page,size);
           return productReadService.readProduct(pageable,"COMPUTER");
       }
+      @GetMapping ("/api/products/computerparts")
+      public Page<Object> getComputerParts(@RequestParam (defaultValue = "0")int page,@RequestParam (defaultValue = "10")int size){
+         Pageable pageable = PageRequest.of(page,size);
+          return productReadService.readProduct(pageable,"COMPUTERPARTS");
+      }
        @GetMapping ("/api/products/monitor")
        public Page<Object> getMonitor(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
           Pageable pageable = PageRequest.of(page,size);
@@ -44,7 +49,11 @@ public class getProductController {
           Pageable pageable = PageRequest.of(page,size);
           return productReadService.readProduct(pageable,"MOBILEDEVICE");
       }
-      
+        @GetMapping ("/api/products/networkdevice")
+       public Page<Object> getNetworkDevice(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
+          Pageable pageable = PageRequest.of(page,size);
+          return productReadService.readProduct(pageable,"NETWORKDEVICE");
+      }
       @GetMapping ("/api/products/cctv")
        public Page<Object> getCctv(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
           Pageable pageable = PageRequest.of(page,size);
@@ -56,5 +65,10 @@ public class getProductController {
        public Page<Object> getAccessory(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
           Pageable pageable = PageRequest.of(page,size);
           return productReadService.readProduct(pageable,"ACCESSORY");
+      }
+      @GetMapping ("/api/products/tv")
+       public Page<Object> getTV(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
+          Pageable pageable = PageRequest.of(page,size);
+          return productReadService.readProduct(pageable,"TV");
       }
 }
