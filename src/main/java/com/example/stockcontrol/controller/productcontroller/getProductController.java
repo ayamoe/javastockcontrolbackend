@@ -54,21 +54,30 @@ public class getProductController {
           Pageable pageable = PageRequest.of(page,size);
           return productReadService.readProduct(pageable,"NETWORKDEVICE");
       }
+      @GetMapping ("/api/products/storagedevice")
+       public Page<Object> getStorageDevice(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
+          Pageable pageable = PageRequest.of(page,size);
+          return productReadService.readProduct(pageable,"STORAGEDEVICE");
+      }
       @GetMapping ("/api/products/cctv")
        public Page<Object> getCctv(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
           Pageable pageable = PageRequest.of(page,size);
           return productReadService.readProduct(pageable,"CCTV");
       }
-     
-     
+        
       @GetMapping ("/api/products/accessory")
        public Page<Object> getAccessory(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
           Pageable pageable = PageRequest.of(page,size);
           return productReadService.readProduct(pageable,"ACCESSORY");
       }
-      @GetMapping ("/api/products/tv")
-       public Page<Object> getTV(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
+      @GetMapping ("/api/products/nvrdvr")
+       public Page<Object> getNVRDVR(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
           Pageable pageable = PageRequest.of(page,size);
-          return productReadService.readProduct(pageable,"TV");
+          return productReadService.readProduct(pageable,"NVRDVR");
+      }
+      @GetMapping ("/api/products/pabx")
+       public Page<Object> getPABX(@RequestParam (defaultValue= "0")int page,@RequestParam (defaultValue = "10")int size){
+          Pageable pageable = PageRequest.of(page,size);
+          return productReadService.readProduct(pageable,"PABX");
       }
 }

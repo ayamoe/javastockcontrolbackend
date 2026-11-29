@@ -5,6 +5,12 @@ public record RequestAssignment(
     int AssignId,
     int userId,
     int quantity,
-    int fromDeptId,int toDeptId,LocalDate date,String transferUser,String receiveUser,String type,String remarks){
+    int fromDeptId,
+    int toDeptId,
+    LocalDate date,
+    String transferUser,
+    String receiveUser,
+    String type,
+    String remarks){
 
 }

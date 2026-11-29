@@ -2,10 +2,11 @@ package com.example.stockcontrol.dto.responsedto.products;
 
 public record ResponseNVRDVR(
     ResponseItem item,
-    String channelCapacity,
+    String assetId,
+    int channelCapacity,
     String hddCapacity,
-    String hddCount,
-    String netWorkPort,
+    int hddCount,
+    int netWorkPort,
     String brand
 ) {
 

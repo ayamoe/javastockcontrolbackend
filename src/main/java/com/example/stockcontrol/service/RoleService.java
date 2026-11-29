@@ -28,11 +28,22 @@ public class RoleService {
         roleRepository.save(role);
         return role;
      }
-     public void assignRolepermission(AssignRolePermission assignRolePermission){
-          Role role = roleRepository.findByName(assignRolePermission.rolename()).get();
-          Permission perm = permissionsRepository.findByName(assignRolePermission.permissionName()).get();
-          role.getPermissions().add(perm);
-          roleRepository.save(role);
+    public void assignRolepermission(
+    AssignRolePermission request
+) {
+    Role role = roleRepository.findByName(request.rolename())
+        .orElseThrow(() ->
+            new RuntimeException("Role not found")
+        );
 
-     }
+    Permission permission = permissionsRepository
+        .findByName(request.permissionName())
+        .orElseThrow(() ->
+            new RuntimeException("Permission not found")
+        );
+
+    role.getPermissions().add(permission);
+
+    roleRepository.save(role);
+}
 }

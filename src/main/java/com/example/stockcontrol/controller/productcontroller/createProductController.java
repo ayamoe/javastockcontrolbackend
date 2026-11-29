@@ -12,8 +12,11 @@
 import com.example.stockcontrol.dto.resquestdto.products.RequestComputerParts;
 import com.example.stockcontrol.dto.resquestdto.products.RequestMobileDevice;
     import com.example.stockcontrol.dto.resquestdto.products.RequestMonitor;
-    import com.example.stockcontrol.dto.resquestdto.products.RequestNetworkDevice;
-    import com.example.stockcontrol.dto.resquestdto.products.RequestServer;
+import com.example.stockcontrol.dto.resquestdto.products.RequestNVRDVR;
+import com.example.stockcontrol.dto.resquestdto.products.RequestNetworkDevice;
+import com.example.stockcontrol.dto.resquestdto.products.RequestPABX;
+import com.example.stockcontrol.dto.resquestdto.products.RequestServer;
+import com.example.stockcontrol.dto.resquestdto.products.RequestStorageDevice;
 import com.example.stockcontrol.dto.resquestdto.products.RequestTV;
 import com.example.stockcontrol.dto.resquestdto.products.RequestUps;
     import com.example.stockcontrol.service.products.ProductCreateService;
@@ -64,9 +67,21 @@ import com.example.stockcontrol.dto.resquestdto.products.RequestUps;
         public Object createNetworkDeviceController(@RequestBody RequestNetworkDevice networkDevice){
             return productCreateService.saveProduct(networkDevice,"NETWORKDEVICE");
         }
+         @PostMapping ("/api/products/storagedevice")
+        public Object createStorageDeviceController(@RequestBody RequestStorageDevice storageDevice){
+            return productCreateService.saveProduct(storageDevice,"STORAGEDEVICE");
+        }
         @PostMapping ("/api/products/tv")
         public Object createTVController(@RequestBody RequestTV tv){
             return productCreateService.saveProduct(tv,"TV");
+        }
+          @PostMapping ("/api/products/nvrdvr")
+        public Object createNVRDVRController(@RequestBody RequestNVRDVR nvrdvr){
+            return productCreateService.saveProduct(nvrdvr,"NVRDVR");
+        }
+          @PostMapping ("/api/products/pabx")
+        public Object createPABXController(@RequestBody RequestPABX pabx){
+            return productCreateService.saveProduct(pabx,"PABX");
         }
         
     

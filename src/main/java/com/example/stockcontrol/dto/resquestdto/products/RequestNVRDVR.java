@@ -2,10 +2,11 @@ package com.example.stockcontrol.dto.resquestdto.products;
 
 public record RequestNVRDVR(
     RequestItem item,
-    String channelCapacity,
+    String assetId,
+    int channelCapacity,
     String hddCapacity,
-    String hddCount,
-    String netWorkPort,
+    int hddCount,
+    int netWorkPort,
     String brand
 ) implements  ProductRequest{
 
